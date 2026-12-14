@@ -80,6 +80,57 @@ header{padding:18px 5%}
         <source src="dictation1.mp4">
         Your browser does not support audio.
     </audio>
+    
+<!-- Transcription Section -->
+<div class="transcription-section">
+
+    <h2>Dictation Transcription</h2>
+
+    <p>
+        After listening to the dictation,
+        type your transcription below.
+    </p>
+
+    <textarea
+        id="transcriptionText"
+        placeholder="Start typing your dictation here..."
+        rows="12"
+        style="width:100%; padding:15px; font-size:16px; box-sizing:border-box;"
+    ></textarea>
+
+    <p>
+        Words: <span id="wordCount">0</span>
+    </p>
+
+    <button type="button" onclick="submitTranscription()">
+        SUBMIT TRANSCRIPTION
+    </button>
+
+</div>
+
+<script>
+const transcriptionBox =
+document.getElementById("transcriptionText");
+
+transcriptionBox.addEventListener("input", function() {
+    const text = this.value.trim();
+    const words = text ? text.split(/\s+/).length : 0;
+
+    document.getElementById("wordCount").textContent = words;
+});
+
+function submitTranscription() {
+    const text = transcriptionBox.value.trim();
+
+    if (!text) {
+        alert("Please type your transcription first!");
+        return;
+    }
+
+    alert("Your transcription has been submitted!");
+}
+</script>
+
 
     <a href="#practice">START PRACTICE →</a>
 </div>
